@@ -3,6 +3,14 @@
  "blog": [
   {
    "src": "blog",
+   "url": "https://blog.anipix.me/articles/love-unseen-beneath-the-clear-night-sky-guide.html",
+   "img": "https://blog.anipix.me/assets/img/kakekoi-keyvisual-wide.webp",
+   "title": "Love Unseen Beneath the Clear Night Sky: Complete Guide to Kakekoi",
+   "excerpt": "Kakekoi (Love Unseen Beneath the Clear Night Sky) is a a 2026 romance from studio Makaria about a blind girl who wants to see fireworks. Premise, cast, staff, ratings, episode guide and where to watch.",
+   "date": "28 November 2026"
+  },
+  {
+   "src": "blog",
    "url": "https://blog.anipix.me/articles/steel-ball-run-fall-2026-week-6-rankings.html",
    "img": "https://blog.anipix.me/assets/img/sbr-hero.webp",
    "title": "Steel Ball Run Is Topping Every Chart: Fall 2026 Week 6 Rankings Explained",
@@ -39,14 +47,6 @@
    "img": "https://blog.anipix.me/assets/img/rzero4-8.webp",
    "title": "Re:Zero Season 4: The Complete Guide to the Loss and Recapture Arcs",
    "excerpt": "Re:Zero Season 4 ran for 19 episodes in 2026 and adapted Arc 6. Here is what happens in the Loss Arc and the Recapture Arc, who is behind Subaru's amnesia, and how it ends.",
-   "date": "30 October 2026"
-  },
-  {
-   "src": "blog",
-   "url": "https://blog.anipix.me/articles/cyberpunk-edgerunners-2-review.html",
-   "img": "https://blog.anipix.me/assets/img/edgerunners2-1.webp",
-   "title": "Cyberpunk: Edgerunners 2 Review: Night City Burns Again",
-   "excerpt": "Cyberpunk: Edgerunners 2 is out now on Netflix - all 10 episodes. A standalone story with a new crew, a new director and The Cure on the opening credits. Here is everything you need to know.",
    "date": "30 October 2026"
   }
  ],
