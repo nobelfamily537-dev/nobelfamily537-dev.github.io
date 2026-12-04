@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google-site-verification" content="nioPaFedZYQL0tmkdToBqK5JIyZBF1PgSKYv7xUVzt8">
+<title>About | AniPix Blog</title>
+<meta name="description" content="Who writes AniPix Blog, what it covers and how the articles are written.">
+<link rel="canonical" href="https://anipix.me/blog/about.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About | AniPix Blog">
+<meta property="og:description" content="Who writes AniPix Blog, what it covers and how the articles are written.">
+<meta property="og:site_name" content="AniPix Blog">
+<meta name="theme-color" content="#ffffff">
+<link rel="stylesheet" href="assets/style.css">
+
+<link rel="icon" href="assets/favicon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8218995202136403" crossorigin="anonymous"></script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="brand" href="/blog/"><img class="mark" src="assets/logo.png" alt="AniPix Blog" width="32" height="32">
+    <span>AniPix Blog<small>Anime &amp; gaming</small></span></a>
+  <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
+  <nav class="main" id="nav">
+    <a href="/blog/">Home</a>
+    <a href="anime.html">Anime</a>
+    <a href="games.html">Games</a>
+    <a href="guides.html">Guides</a>
+    <a href="news.html">News</a>
+    <a href="all-posts.html">All posts</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</div></header><main class="narrow"><div class="page">
+<h1>About AniPix Blog</h1>
+<p class="updated">Last updated: 7 October 2026</p>
+<p>AniPix Blog is a small independent blog about anime and gaming wallpapers. Everything here is written
+by one person &mdash; Lavkush Kumar &mdash; who builds and uses wallpaper apps and spends far too long
+deciding which picture goes on a lock screen.</p>
+<h2>What you will find here</h2>
+<p>The site publishes three kinds of article, and every one of them starts from the same idea: a wallpaper
+has to work on a real phone, at real size, while you are glancing at it in a hurry.</p>
+<ul>
+  <li><strong>Character wallpaper guides.</strong> A breakdown of a specific anime or game cast &mdash; what
+  colour palette each character brings, which crop keeps their face in frame, and why the same image can
+  look great as a lock screen and awkward as a home screen.</li>
+  <li><strong>Gaming write-ups.</strong> Honest notes on games we actually play, and which of their in-game
+  or official art is worth saving.</li>
+  <li><strong>Practical guides.</strong> How to set a live wallpaper, why 1080&times;1920 matters, how to crop
+  without cutting someone's head off, and how to tell a cel-shaded illustration from an AI-generated one.</li>
+</ul>
+<h2>How we write</h2>
+<p>We do not republish press releases, we do not pad articles to hit a word count, and we do not make up
+statistics. Where a number is uncertain &mdash; download sizes, for example &mdash; we say so and give a range
+rather than a precise figure we cannot stand behind. Where an opinion is subjective, we say that too.</p>
+<h2>Who writes this</h2>
+<p>AniPix Blog is written and maintained by <strong>Lavkush Kumar</strong>, an independent developer and anime
+fan based in New Delhi, India. He also builds AniPix, a free Android wallpaper app &mdash; which is how most of
+these guides started, as notes about what actually works on a phone screen.</p>
+<h2>Corrections</h2>
+<p>If something here is wrong, tell us. Email <a href="mailto:animeloverclipedits@gmail.com">animeloverclipedits@gmail.com</a> with the article link and
+the correction, and we will fix it and note the change.</p>
+</div></main><div class="sharebar"><span class="sharelabel">Share</span><button class="sbtn" type="button" onclick="sharePost()">Share this page</button><button class="sbtn" type="button" onclick="copyLink()">Copy link</button></div><footer class="site"><div class="wrap">
+  <div class="cols">
+    <div>
+      <h4>About AniPix Blog</h4>
+      <p>AniPix Blog is an independent blog about anime and gaming wallpapers &mdash; character art
+      guides, practical phone customisation tips, and honest game write-ups. Written and
+      maintained by one person who actually uses this stuff every day.</p>
+    </div>
+    <div>
+      <h4>Browse</h4>
+      <ul>
+        <li><a href="anime.html">Anime wallpapers</a></li>
+        <li><a href="games.html">Gaming wallpapers</a></li>
+        <li><a href="guides.html">Guides &amp; how-tos</a></li>
+        <li><a href="news.html">News</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <ul>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="disclaimer.html">Disclaimer</a></li>
+        <li><a href="editorial.html">Editorial standards</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="bottom">&copy; <span id="yr"></span> AniPix Blog. All artwork belongs to its original creators.
+  This site is not affiliated with any studio, publisher or game developer.</div>
+</div></footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script><div id="shareToast"></div>
+<script>
+function shareToast(m){var t=document.getElementById('shareToast');if(!t)return;
+ t.textContent=m;t.classList.add('on');clearTimeout(window._st);
+ window._st=setTimeout(function(){t.classList.remove('on');},2200);}
+function sharePost(t,u){t=t||document.title;u=u||location.href;
+ if(navigator.share){navigator.share({title:t,url:u}).catch(function(){});return;}
+ if(navigator.clipboard){navigator.clipboard.writeText(u)
+   .then(function(){shareToast('Link copied');}).catch(function(){prompt('Copy this link:',u);});return;}
+ prompt('Copy this link:',u);}
+function copyLink(u){u=u||location.href;
+ if(navigator.clipboard){navigator.clipboard.writeText(u)
+   .then(function(){shareToast('Link copied');}).catch(function(){prompt('Copy this link:',u);});return;}
+ prompt('Copy this link:',u);}
+</script>
+</body>
+</html>
