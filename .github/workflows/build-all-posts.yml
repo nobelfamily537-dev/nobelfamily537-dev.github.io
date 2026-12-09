@@ -1,0 +1,38 @@
+name: Rebuild all-posts page
+
+on:
+  schedule:
+    - cron: "15 2,14 * * *"   # 07:45 and 19:45 IST
+  workflow_dispatch:
+  push:
+    paths:
+      - "blog/articles/**"
+      - ".github/rebuild-all-posts.json"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Rebuild
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/build_all_posts.py
+      - name: Commit
+        run: |
+          rm -f _allposts.json
+          git config user.email "nobelfamily537@gmail.com"
+          git config user.name "AniPix Bot"
+          git add all-posts.html
+          if git diff --cached --quiet; then
+            echo "no change"
+          else
+            git commit -m "Rebuild the all-posts page"
+            git push
+          fi
