@@ -134,7 +134,7 @@ main.wrap{padding:38px 20px 72px}
 .sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:38px 0 18px}
 .sec-head h2{font-size:21px;letter-spacing:-.02em;margin:0;font-weight:760}
 .sec-head a{font-size:14px;font-weight:600}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;margin:0 0 44px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:18px;margin:0 0 44px}
 .card{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);overflow:hidden;
   box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .16s ease,box-shadow .16s ease}
 .card:hover{transform:translateY(-2px);box-shadow:var(--shadow-lg)}
@@ -193,4 +193,21 @@ footer.site .bottom{margin-top:28px;padding-top:18px;border-top:1px solid var(--
   .post p,.post li{font-size:16.5px}
   main.wrap{padding:26px 16px 56px}
   .posthero{margin-bottom:26px}
+}
+
+@media(max-width:640px){
+  .wrap{padding:0 16px}
+  main.wrap{padding:22px 16px 52px}
+  .post h1{font-size:clamp(25px,7vw,34px)}
+  .post p,.post li{font-size:16.5px;line-height:1.72}
+  .sharebar{gap:6px}
+  .sbtn{padding:6px 11px;font-size:12.5px}
+  .toc{padding:14px 16px}
+  .cards{gap:14px}
+  .card .body{padding:13px 15px 16px}
+  .card > .chip{margin:12px 15px 0}
+  .card > h3{margin:8px 15px 0}
+  .card > p{margin:6px 15px 0}
+  .card > .meta{margin:12px 15px 0;padding-bottom:14px}
+  table{display:block;overflow-x:auto;max-width:100%}
 }
