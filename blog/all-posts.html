@@ -16,23 +16,24 @@
 
 <link rel="icon" href="assets/favicon.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8218995202136403" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="assets/blog.css">
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <a class="brand" href="/blog/"><img class="mark" src="assets/logo.png" alt="AniPix Blog" width="32" height="32">
-    <span>AniPix Blog<small>Anime &amp; gaming</small></span></a>
-  <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
-  <nav class="main" id="nav">
-    <a href="/blog/">Home</a>
-    <a href="anime.html">Anime</a>
-    <a href="games.html">Games</a>
-    <a href="guides.html">Guides</a>
-    <a href="news.html">News</a>
-    <a href="all-posts.html">All posts</a>
-    <a href="about.html">About</a>
-    <a href="contact.html">Contact</a>
-  </nav>
-</div></header>
+<nav class="main" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/index.html"><span class="mark">A</span> AniPix <small>Blog</small></a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="links">
+      <a href="/wallpapers.html">Wallpapers</a>
+      <a href="/guides.html">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="/blog/all-posts.html">All posts</a>
+      <a href="/about.html">About</a>
+      <a class="cta" href="https://anipix.itch.io/anipix">Get the app</a>
+    </div>
+  </div>
+</nav>
+<div id="rp"></div>
 <main class="wrap">
 <div class="hero"><p class="eyebrow">Archive</p><h1>All posts</h1>
 <p>Every article on the AniPix Blog, newest first &mdash; 56 posts covering anime guides, reviews, release dates and wallpaper advice.</p></div>
@@ -129,4 +130,38 @@
   <div class="bottom">&copy; <span id="yr"></span> AniPix Blog. All artwork belongs to its original creators.
   This site is not affiliated with any studio, publisher or game developer.</div>
 </div></footer>
+<script>
+(function(){
+  var b=document.getElementById('burger'), n=document.getElementById('nav');
+  if(b&&n) b.addEventListener('click',function(){n.classList.toggle('open');});
+
+  var rp=document.getElementById('rp');
+  if(rp) window.addEventListener('scroll',function(){
+    var h=document.documentElement, sc=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight;
+    rp.style.width=(max>0?(sc/max*100):0)+'%';
+  },{passive:true});
+
+  // build a table of contents from the article's h2s
+  var post=document.querySelector('.post');
+  if(post){
+    var hs=[].slice.call(post.querySelectorAll('h2')).filter(function(h){return h.textContent.trim();});
+    if(hs.length>=4){
+      var box=document.createElement('div'); box.className='toc';
+      var t=document.createElement('h2'); t.textContent='On this page'; box.appendChild(t);
+      var ol=document.createElement('ol');
+      hs.forEach(function(h,i){
+        if(!h.id) h.id='s'+(i+1);
+        var li=document.createElement('li');
+        var a=document.createElement('a'); a.href='#'+h.id; a.textContent=h.textContent.trim();
+        li.appendChild(a); ol.appendChild(li);
+      });
+      box.appendChild(ol);
+      var anchor=post.querySelector('.sharebar');
+      if(anchor&&anchor.nextSibling) post.insertBefore(box, anchor.nextSibling);
+      else post.insertBefore(box, post.firstChild);
+    }
+  }
+})();
+</script>
 </body></html>

@@ -16,23 +16,24 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "BGMI Wallpapers: The Best Weapon and Character Art", "description": "BGMI gives players an enormous amount of visual material to work with: weapon skins, character outfits and detailed maps. This guide looks at what\u2026", "datePublished": "2026-09-18", "dateModified": "2026-09-18", "author": {"@type": "Person", "name": "Lavkush Kumar"}, "publisher": {"@type": "Organization", "name": "AniPix Blog"}, "mainEntityOfPage": "https://anipix.me/blog/articles/bgmi-wallpapers-guide.html"}</script>
 <link rel="icon" href="../assets/favicon.png">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8218995202136403" crossorigin="anonymous"></script>
+<link rel="stylesheet" href="../assets/blog.css">
 </head>
 <body>
-<header class="site"><div class="wrap">
-  <a class="brand" href="/blog/"><img class="mark" src="../assets/logo.png" alt="AniPix Blog" width="32" height="32">
-    <span>AniPix Blog<small>Anime &amp; gaming</small></span></a>
-  <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">&#9776;</button>
-  <nav class="main" id="nav">
-    <a href="/blog/">Home</a>
-    <a href="../anime.html">Anime</a>
-    <a href="../games.html">Games</a>
-    <a href="../guides.html">Guides</a>
-    <a href="../news.html">News</a>
-    <a href="../all-posts.html">All posts</a>
-    <a href="../about.html">About</a>
-    <a href="../contact.html">Contact</a>
-  </nav>
-</div></header><main class="narrow"><p class="breadcrumb"><a href="/blog/">Home</a> &rsaquo; <a href="../games.html">Games</a></p><article class="post"><h1>BGMI Wallpapers: The Best Weapon and Character Art</h1><div class="post-meta"><span class="chip">Games</span><span>18 September 2026</span><i></i><span>6 min read</span></div><div class="sharebar"><span class="sharelabel">Share</span><button class="sbtn" type="button" onclick="sharePost()">Share this article</button><button class="sbtn" type="button" onclick="copyLink()">Copy link</button></div><div class="posthero"><img src="../assets/img/bgmi-wallpapers-guide-cover.jpg" alt="bgmi wallpapers guide cover" loading="lazy"></div><p>BGMI gives players an enormous amount of visual material to work with: weapon skins, character outfits and detailed maps. This guide looks at what actually holds up on a modern high-resolution phone screen, and it compares the two sources most people use, in-game screenshots and official key art, so you can decide which to reach for. The short version is that they are good at different things, and the best wallpapers often come from knowing which one you are looking at.</p>
+<nav class="main" id="nav">
+  <div class="wrap">
+    <a class="brand" href="/index.html"><span class="mark">A</span> AniPix <small>Blog</small></a>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <div class="links">
+      <a href="/wallpapers.html">Wallpapers</a>
+      <a href="/guides.html">Guides</a>
+      <a href="/blog/">Blog</a>
+      <a href="/blog/all-posts.html">All posts</a>
+      <a href="/about.html">About</a>
+      <a class="cta" href="https://anipix.itch.io/anipix">Get the app</a>
+    </div>
+  </div>
+</nav>
+<div id="rp"></div><main class="narrow"><div class="wrap"><p class="breadcrumb"><a href="/blog/">Home</a> &rsaquo; <a href="../games.html">Games</a></p></div><article class="post"><h1>BGMI Wallpapers: The Best Weapon and Character Art</h1><div class="post-meta"><span class="chip">Games</span><span>18 September 2026</span><i></i><span>6 min read</span></div><div class="sharebar"><span class="sharelabel">Share</span><button class="sbtn" type="button" onclick="sharePost()">Share this article</button><button class="sbtn" type="button" onclick="copyLink()">Copy link</button></div><div class="posthero"><img src="../assets/img/bgmi-wallpapers-guide-cover.jpg" alt="bgmi wallpapers guide cover" loading="lazy"></div><p>BGMI gives players an enormous amount of visual material to work with: weapon skins, character outfits and detailed maps. This guide looks at what actually holds up on a modern high-resolution phone screen, and it compares the two sources most people use, in-game screenshots and official key art, so you can decide which to reach for. The short version is that they are good at different things, and the best wallpapers often come from knowing which one you are looking at.</p>
 
 <h2>What makes a BGMI wallpaper hold up on a phone screen</h2>
 
@@ -159,6 +160,40 @@ function copyLink(u){u=u||location.href;
  if(navigator.clipboard){navigator.clipboard.writeText(u)
    .then(function(){shareToast('Link copied');}).catch(function(){prompt('Copy this link:',u);});return;}
  prompt('Copy this link:',u);}
+</script>
+<script>
+(function(){
+  var b=document.getElementById('burger'), n=document.getElementById('nav');
+  if(b&&n) b.addEventListener('click',function(){n.classList.toggle('open');});
+
+  var rp=document.getElementById('rp');
+  if(rp) window.addEventListener('scroll',function(){
+    var h=document.documentElement, sc=h.scrollTop||document.body.scrollTop;
+    var max=h.scrollHeight-h.clientHeight;
+    rp.style.width=(max>0?(sc/max*100):0)+'%';
+  },{passive:true});
+
+  // build a table of contents from the article's h2s
+  var post=document.querySelector('.post');
+  if(post){
+    var hs=[].slice.call(post.querySelectorAll('h2')).filter(function(h){return h.textContent.trim();});
+    if(hs.length>=4){
+      var box=document.createElement('div'); box.className='toc';
+      var t=document.createElement('h2'); t.textContent='On this page'; box.appendChild(t);
+      var ol=document.createElement('ol');
+      hs.forEach(function(h,i){
+        if(!h.id) h.id='s'+(i+1);
+        var li=document.createElement('li');
+        var a=document.createElement('a'); a.href='#'+h.id; a.textContent=h.textContent.trim();
+        li.appendChild(a); ol.appendChild(li);
+      });
+      box.appendChild(ol);
+      var anchor=post.querySelector('.sharebar');
+      if(anchor&&anchor.nextSibling) post.insertBefore(box, anchor.nextSibling);
+      else post.insertBefore(box, post.firstChild);
+    }
+  }
+})();
 </script>
 </body>
 </html>
