@@ -57,7 +57,7 @@ def meta(html):
         for c in re.findall(r'<img[^>]+src="([^"]+)"', html):
             if not re.search(r'logo|mark|icon|favicon', c, re.I):
                 img = c; break
-    return title, H.unescape(desc), dt, img
+    return H.unescape(title), H.unescape(desc), dt, img
 
 def fix_blog(i):
     if i.startswith("http"): return i
