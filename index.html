@@ -2,598 +2,451 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AniPix — Free HD Anime Wallpapers &amp; Live Wallpapers for Android</title>
-<meta name="description" content="AniPix is a free Android app with 5,700+ HD anime wallpapers, animated live wallpapers, typo-tolerant search and daily drops. Direct APK — no Play Store needed.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AniPix — 5,700+ HD anime wallpapers, free forever</title>
+<meta name="description" content="AniPix is a free anime and gaming wallpaper app with 5,700+ HD and 4K wallpapers across 8 categories, plus animated live wallpapers. No account needed, no ads on every tap, no Play Store required.">
 <link rel="canonical" href="https://anipix.me/">
-<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="AniPix">
+<meta property="og:title" content="AniPix — 5,700+ HD anime wallpapers, free forever">
+<meta property="og:description" content="A free anime and gaming wallpaper app with 5,700+ HD wallpapers across 8 categories, plus animated live wallpapers.">
 <meta property="og:url" content="https://anipix.me/">
-<meta property="og:title" content="AniPix — Free Anime Wallpapers for Android">
-<meta property="og:description" content="5,700+ HD anime wallpapers, live wallpapers, daily updates. Free for Android — direct APK, no Play Store needed.">
 <meta property="og:image" content="https://anipix.me/assets/og-preview.png">
-<meta property="og:image:secure_url" content="https://anipix.me/assets/og-preview.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AniPix - HD anime wallpapers and live wallpapers for Android">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="AniPix — Free Anime Wallpapers for Android">
-<meta name="twitter:description" content="5,700+ HD anime wallpapers, live wallpapers, daily updates. Free for Android.">
-<meta name="twitter:image" content="https://anipix.me/assets/og-preview.png">
 <link rel="icon" href="assets/icon-app.png">
-<link rel="apple-touch-icon" href="assets/icon-app.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
 <style>
-  :root{
-    --bg:#f6f8fc; --card:#ffffff; --card2:#f2f5fb;
-    --stroke:#e4e9f2; --stroke2:#d3dbeb;
-    --text:#0f172a; --sub:#5a6785; --sub2:#8a94ab;
-    --accent:#3b82f6; --accent2:#8b5cf6;
-    --grad:linear-gradient(135deg,#3b82f6,#8b5cf6);
-    --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -12px rgba(15,23,42,.12);
-    --shadow-lg:0 24px 50px -22px rgba(15,23,42,.28);
-    --r:16px; --maxw:1080px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-  body{
-    background:var(--bg); color:var(--text);
-    font-family:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
-    line-height:1.65; letter-spacing:-.011em; -webkit-font-smoothing:antialiased; overflow-x:hidden;
-  }
-  body::before{
-    content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
-    background:
-      radial-gradient(760px 420px at 10% -10%,rgba(59,130,246,.10),transparent 62%),
-      radial-gradient(700px 420px at 94% -6%,rgba(139,92,246,.10),transparent 62%),
-      radial-gradient(900px 520px at 50% 104%,rgba(59,130,246,.05),transparent 66%);
-  }
-  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px;width:100%}
-  a{color:inherit;text-decoration:none}
-  img{max-width:100%;display:block}
-
-  /* nav */
-  nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);
-      backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
-      border-bottom:1px solid var(--stroke)}
-  nav .wrap{display:flex;align-items:center;gap:11px;height:62px}
-  nav .brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:16px;letter-spacing:-.02em}
-  nav .brand img{width:30px;height:30px;border-radius:9px;box-shadow:0 6px 16px -6px rgba(59,130,246,.7)}
-  nav .links{margin-left:auto;display:flex;gap:24px;font-size:14px;color:var(--sub);font-weight:500}
-  nav .links a{transition:color .18s}
-  nav .links a:hover{color:var(--text)}
-  nav .navcta{display:none}
-  @media(max-width:820px){nav .links{display:none} nav .navcta{display:inline-flex;margin-left:auto}}
-
-  /* buttons */
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;
-       padding:14px 25px;border-radius:13px;font-weight:650;font-size:15px;
-       border:1px solid transparent;transition:transform .18s,box-shadow .18s,border-color .18s,background .18s;
-       white-space:nowrap;cursor:pointer}
-  .btn svg{width:18px;height:18px;flex:none}
-  .btn.primary{background:var(--grad);color:#fff;box-shadow:0 10px 24px -8px rgba(59,130,246,.65)}
-  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 32px -10px rgba(59,130,246,.75)}
-  .btn.ghost{border-color:var(--stroke2);background:#fff;color:var(--text);box-shadow:var(--shadow)}
-  .btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
-  .btn.sm{padding:10px 17px;font-size:14px;border-radius:11px}
-
-  /* hero */
-  header{padding:60px 0 20px;text-align:center}
-  .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 15px;border-radius:999px;
-        border:1px solid var(--stroke2);background:#fff;box-shadow:var(--shadow);
-        font-size:12.5px;font-weight:600;color:var(--sub)}
-  .pill .dot{width:7px;height:7px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 3px rgba(34,197,94,.16)}
-  .heroIcon{width:96px;height:96px;border-radius:23px;margin:24px auto 0;
-            box-shadow:0 20px 40px -14px rgba(59,130,246,.6),0 0 0 1px rgba(15,23,42,.04)}
-  h1{font-size:clamp(40px,7.5vw,68px);line-height:1;margin:20px 0 14px;letter-spacing:-.045em;font-weight:800;
-     background:linear-gradient(115deg,#0f172a 10%,#2b4b8f 55%,#5b3fb0 95%);
-     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .tag{color:var(--sub);font-size:clamp(15.5px,2.3vw,18.5px);max-width:620px;margin:0 auto;line-height:1.6}
-  .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-  .meta{color:var(--sub2);font-size:13px;margin-top:15px;display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
-  .meta span{display:inline-flex;align-items:center;gap:9px}
-  .meta span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--stroke2)}
-
-  /* stats */
-  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:44px 0 0}
-  @media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);
-        padding:19px 12px;box-shadow:var(--shadow)}
-  .stat b{display:block;font-size:25px;font-weight:800;letter-spacing:-.03em;
-          background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .stat span{color:var(--sub);font-size:12.5px;font-weight:500}
-
-  /* sections */
-  section{padding:62px 0}
-  .eyebrow{text-align:center;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
-           color:var(--accent);margin-bottom:10px}
-  h2{font-size:clamp(25px,4.3vw,36px);text-align:center;letter-spacing:-.035em;font-weight:780;line-height:1.15}
-  .lead{text-align:center;color:var(--sub);margin:12px auto 0;font-size:15.5px;max-width:560px}
-
-  /* wallpaper showcase */
-  .walls{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:38px}
-  @media(max-width:860px){.walls{grid-template-columns:repeat(2,1fr);gap:14px}}
-  .wall{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--stroke);
-        background:#fff;box-shadow:var(--shadow-lg);transition:transform .25s,box-shadow .25s}
-  .wall:hover{transform:translateY(-5px);box-shadow:0 30px 60px -24px rgba(15,23,42,.4)}
-  .wall img{width:100%;aspect-ratio:9/16;object-fit:cover}
-  .wall .lbl{position:absolute;left:9px;bottom:9px;right:9px;font-size:11px;font-weight:650;
-             letter-spacing:.02em;color:#fff;background:rgba(15,23,42,.6);backdrop-filter:blur(8px);
-             border:1px solid rgba(255,255,255,.18);border-radius:9px;padding:6px 10px;text-align:center}
-
-  /* long-form prose */
-  .prose{max-width:768px;margin:30px auto 0;color:var(--sub);font-size:15.4px;line-height:1.78}
-  .prose p{margin-bottom:16px}
-  .prose p:last-child{margin-bottom:0}
-  .prose strong{color:var(--text);font-weight:680}
-
-  /* category explainer */
-  .cats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:36px}
-  @media(max-width:900px){.cats-grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.cats-grid{grid-template-columns:1fr}}
-  .wcat{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);
-        padding:19px;box-shadow:var(--shadow);transition:border-color .2s,transform .2s}
-  .wcat:hover{border-color:var(--stroke2);transform:translateY(-2px)}
-  .wcat h3{font-size:15px;font-weight:700;margin-bottom:6px;letter-spacing:-.015em}
-  .wcat p{color:var(--sub);font-size:13.5px;line-height:1.6}
-
-  /* features */
-  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:40px}
-  @media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.grid{grid-template-columns:1fr}}
-  .feat{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);
-        padding:20px;box-shadow:var(--shadow);transition:border-color .2s,transform .2s,box-shadow .2s}
-  .feat:hover{border-color:var(--stroke2);transform:translateY(-3px);box-shadow:0 18px 40px -20px rgba(15,23,42,.28)}
-  .feat .ic{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
-            background:linear-gradient(135deg,#eaf1ff,#f1ecff);
-            border:1px solid rgba(59,130,246,.18);margin-bottom:14px}
-  .feat .ic svg{width:19px;height:19px;stroke:#3b82f6;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-  .feat h3{font-size:15.5px;font-weight:670;margin-bottom:6px;letter-spacing:-.015em}
-  .feat p{color:var(--sub);font-size:13.8px;line-height:1.6}
-
-  /* latest posts */
-  .latest{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:36px}
-  @media(max-width:900px){.latest{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:560px){.latest{grid-template-columns:1fr}}
-  .lcard{background:var(--card);border:1px solid var(--stroke);border-radius:18px;overflow:hidden;
-         box-shadow:var(--shadow);display:flex;flex-direction:column;
-         transition:transform .22s,box-shadow .22s,border-color .22s}
-  .lcard:hover{transform:translateY(-4px);box-shadow:0 22px 44px -20px rgba(15,23,42,.3);border-color:var(--stroke2)}
-  .lcard .th{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--card2)}
-  .lcard .th img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
-  .lcard:hover .th img{transform:scale(1.05)}
-  .lcard .src{position:absolute;top:10px;left:10px;font-size:10.5px;font-weight:800;letter-spacing:.06em;
-              text-transform:uppercase;padding:5px 10px;border-radius:8px;color:#fff;
-              backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-  .src.blog{background:rgba(59,130,246,.92)}
-  .src.space{background:rgba(124,58,237,.92)}
-  .lcard .bd{padding:15px 16px 17px;display:flex;flex-direction:column;gap:7px;flex:1}
-  .lcard h3{font-size:15px;font-weight:700;line-height:1.35;letter-spacing:-.015em}
-  .lcard p{color:var(--sub);font-size:13.3px;line-height:1.55;flex:1}
-  .lcard .dt{color:var(--sub2);font-size:12px;font-weight:550}
-
-  /* latest group head */
-  .grouphead{display:flex;align-items:center;gap:9px;margin:40px 0 0;font-size:12.5px;font-weight:800;
-       letter-spacing:.1em;text-transform:uppercase;color:var(--sub)}
-  .grouphead .gdot{width:9px;height:9px;border-radius:50%}
-  .gdot.blog{background:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.15)}
-  .gdot.space{background:#7c3aed;box-shadow:0 0 0 4px rgba(124,58,237,.15)}
-
-  /* more to explore */
-  .explore{max-width:620px;margin:32px auto 0}
-  .explore summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;
-        padding:15px 26px;border-radius:14px;font-weight:680;font-size:15px;background:var(--grad);color:#fff;
-        box-shadow:0 12px 26px -10px rgba(59,130,246,.6);transition:transform .18s,box-shadow .18s}
-  .explore summary::-webkit-details-marker{display:none}
-  .explore summary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(59,130,246,.7)}
-  .explore summary svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:2.2;
-        stroke-linecap:round;stroke-linejoin:round;transition:transform .22s}
-  .explore[open] summary svg{transform:rotate(180deg)}
-  .cats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-  @media(max-width:560px){.cats{grid-template-columns:1fr}}
-  .cat{display:block;background:var(--card);border:1px solid var(--stroke);border-radius:18px;padding:22px;
-       box-shadow:var(--shadow);transition:transform .2s,border-color .2s,box-shadow .2s}
-  .cat:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 20px 40px -20px rgba(15,23,42,.28)}
-  .cat .k{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-  .cat h3{font-size:18px;font-weight:780;margin:8px 0 7px;letter-spacing:-.02em}
-  .cat p{color:var(--sub);font-size:13.6px;line-height:1.55;margin:0}
-
-  /* steps */
-  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:40px}
-  @media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
-  @media(max-width:520px){.steps{grid-template-columns:1fr}}
-  .step{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);
-        padding:20px;box-shadow:var(--shadow)}
-  .step .n{width:31px;height:31px;border-radius:10px;display:grid;place-items:center;
-           font-weight:800;font-size:14px;background:var(--grad);color:#fff;margin-bottom:13px;
-           box-shadow:0 8px 18px -8px rgba(59,130,246,.8)}
-  .step h3{font-size:15px;font-weight:670;margin-bottom:5px}
-  .step p{color:var(--sub);font-size:13.5px;line-height:1.6}
-
-  /* faq */
-  .faq{max-width:760px;margin:38px auto 0}
-  details.faqi{background:var(--card);border:1px solid var(--stroke);border-radius:14px;
-          margin-bottom:10px;overflow:hidden;box-shadow:var(--shadow);transition:border-color .2s}
-  details.faqi[open]{border-color:var(--stroke2)}
-  details.faqi summary{cursor:pointer;font-weight:640;font-size:15px;list-style:none;
-                  padding:17px 50px 17px 19px;position:relative;letter-spacing:-.01em}
-  details.faqi summary::-webkit-details-marker{display:none}
-  details.faqi summary::after{content:"";position:absolute;right:20px;top:50%;
-        width:9px;height:9px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);
-        transform:translateY(-70%) rotate(45deg);transition:transform .22s}
-  details.faqi[open] summary::after{transform:translateY(-30%) rotate(-135deg)}
-  details.faqi p{color:var(--sub);font-size:14px;padding:0 19px 18px;line-height:1.65;margin:0}
-
-  /* footer */
-  footer{border-top:1px solid var(--stroke);padding:40px 0 52px;text-align:center;background:#fff}
-  footer .flinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
-  footer .flinks a{font-size:13.5px;color:var(--sub);padding:8px 15px;border-radius:10px;
-                   border:1px solid var(--stroke);transition:.18s;font-weight:550;background:#fff}
-  footer .flinks a:hover{color:var(--accent);border-color:var(--accent);background:#f5f9ff}
-  footer .copy{color:var(--sub2);font-size:13px}
-  footer .fine{color:var(--sub2);font-size:12.5px;margin-top:6px;opacity:.85}
-
-/* ---- mobile fixes ---- */
-html,body{max-width:100%;overflow-x:hidden}
-img{max-width:100%;height:auto}
-.walls{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))!important}
-.nav-burger{display:none;margin-left:auto;background:none;border:0;padding:8px;cursor:pointer}
-.nav-burger span{display:block;width:20px;height:2px;background:var(--text,#0f172a);margin:4px 0;border-radius:2px}
-@media(max-width:820px){
-  nav .links{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;
-    align-items:flex-start;background:#fff;border-bottom:1px solid var(--stroke,#e4e9f2);
-    padding:14px 20px;gap:14px;z-index:60}
-  nav.open .links{display:flex}
-  .nav-burger{display:block}
-  nav .navcta{display:none}
+:root{
+  --ink:#0b1020; --ink2:#232a3d; --sub:#5a6478; --sub2:#8890a3;
+  --line:#e6e9f2; --line2:#d5dae8; --bg:#ffffff; --bg2:#f7f8fb; --bg3:#eef1f8;
+  --brand:#3b5bfd; --brand2:#7c3aed; --grad:linear-gradient(135deg,#3b5bfd,#7c3aed);
+  --r:14px; --r2:20px; --maxw:1120px;
+  --sh:0 1px 2px rgba(11,16,32,.04),0 10px 30px -16px rgba(11,16,32,.18);
+  --sh2:0 30px 60px -30px rgba(11,16,32,.35);
 }
-@media(max-width:520px){
-  .wrap{padding:0 16px}
-  h1{font-size:clamp(28px,8vw,40px)}
-  .cats-grid{grid-template-columns:repeat(2,1fr)!important}
-  .grid{grid-template-columns:repeat(2,1fr)!important}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:16px;line-height:1.6;letter-spacing:-.011em;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:var(--brand);text-decoration:none}
+h1,h2,h3{letter-spacing:-.03em;line-height:1.15;margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.82);
+  backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:26px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;color:var(--ink)}
+.brand img{width:30px;height:30px;border-radius:9px}
+.nav .links{display:flex;gap:24px;margin-left:auto;align-items:center}
+.nav .links a{color:var(--sub);font-size:14.5px;font-weight:500}
+.nav .links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:650;font-size:14.5px;
+  padding:11px 20px;border-radius:11px;border:1px solid transparent;transition:.16s}
+.btn-primary{background:var(--grad);color:#fff;box-shadow:0 8px 20px -10px rgba(59,91,253,.7)}
+.btn-primary:hover{filter:brightness(1.07);transform:translateY(-1px)}
+.btn-ghost{background:#fff;color:var(--ink);border-color:var(--line2)}
+.btn-ghost:hover{border-color:var(--ink);transform:translateY(-1px)}
+
+/* ---------- hero ---------- */
+.hero{padding:52px 0 48px;background:
+  radial-gradient(900px 420px at 78% -10%,rgba(124,58,237,.10),transparent 62%),
+  radial-gradient(700px 380px at 12% 0%,rgba(59,91,253,.09),transparent 60%)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;
+  letter-spacing:.06em;text-transform:uppercase;color:var(--brand);
+  background:#eef2ff;border:1px solid #dbe3ff;padding:6px 12px;border-radius:999px}
+h1{font-size:clamp(34px,4.6vw,56px);font-weight:840;margin:20px 0 18px}
+h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:18px;color:var(--sub);max-width:52ch;margin:0 0 28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.trust{display:flex;gap:22px;flex-wrap:wrap;margin-top:26px;color:var(--sub2);font-size:13.5px}
+.trust span{display:flex;align-items:center;gap:7px}
+.trust svg{width:15px;height:15px;color:#12b76a;flex:0 0 auto}
+
+.phone{position:relative;justify-self:center;width:248px}
+.phone .frame{position:relative;border-radius:32px;padding:9px;height:462px;background:#0b1020;
+  box-shadow:var(--sh2),0 0 0 1px rgba(255,255,255,.06) inset}
+.phone .frame::after{content:"";position:absolute;top:16px;left:50%;transform:translateX(-50%);
+  width:74px;height:5px;border-radius:99px;background:rgba(255,255,255,.18)}
+.phone img{border-radius:24px;width:100%;height:100%;object-fit:cover}
+.phone .glow{position:absolute;inset:-14% -18%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(124,58,237,.22),transparent)}
+
+/* ---------- stats ---------- */
+.stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:26px 24px}
+.stat{padding:0 18px;border-left:1px solid var(--line)}
+.stat:first-child{border-left:0;padding-left:0}
+.stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em}
+.stat span{font-size:13px;color:var(--sub)}
+
+/* ---------- section shell ---------- */
+section{padding:76px 0}
+.sec-head{max-width:64ch;margin-bottom:38px}
+.sec-head .kicker{font-size:12.5px;font-weight:750;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--brand);margin:0 0 12px}
+.sec-head h2{font-size:clamp(26px,3.4vw,38px);font-weight:820;margin:0 0 12px}
+.sec-head p{margin:0;color:var(--sub);font-size:16.5px}
+.sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+
+/* ---------- gallery ---------- */
+.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.gal a{position:relative;display:block;border-radius:var(--r2);overflow:hidden;
+  box-shadow:var(--sh);transition:.2s}
+.gal a:hover{transform:translateY(-4px);box-shadow:var(--sh2)}
+.gal img{aspect-ratio:9/16;object-fit:cover;width:100%}
+.gal .tag{position:absolute;left:10px;bottom:10px;font-size:11.5px;font-weight:700;
+  letter-spacing:.05em;text-transform:uppercase;color:#fff;
+  background:rgba(11,16,32,.62);backdrop-filter:blur(6px);
+  padding:4px 9px;border-radius:999px}
+
+/* ---------- categories ---------- */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.cat{display:flex;flex-direction:column;gap:4px;padding:18px;border:1px solid var(--line);
+  border-radius:var(--r);background:#fff;transition:.16s;color:var(--ink)}
+.cat:hover{border-color:var(--brand);transform:translateY(-2px);box-shadow:var(--sh)}
+.cat b{font-size:15px;font-weight:700}
+.cat span{font-size:13px;color:var(--sub2)}
+
+/* ---------- features ---------- */
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feat{padding:24px;border:1px solid var(--line);border-radius:var(--r2);background:#fff}
+.feat .ico{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:#eef2ff;color:var(--brand);margin-bottom:14px}
+.feat .ico svg{width:19px;height:19px}
+.feat h3{font-size:16.5px;font-weight:720;margin:0 0 6px}
+.feat p{margin:0;font-size:14.5px;color:var(--sub)}
+
+/* ---------- articles ---------- */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.post{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r2);
+  overflow:hidden;background:#fff;color:inherit;transition:.18s}
+.post:hover{transform:translateY(-3px);box-shadow:var(--sh2)}
+.post .thumb{aspect-ratio:16/9;overflow:hidden;background:var(--bg3)}
+.post .thumb img{width:100%;height:100%;object-fit:cover}
+.post .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.post .src{font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--brand);background:#eef2ff;border-radius:999px;padding:3px 9px;align-self:flex-start}
+.post h3{font-size:15.5px;font-weight:700;line-height:1.35;margin:0}
+.post p{margin:0;font-size:13.5px;color:var(--sub);line-height:1.55;
+  display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.post time{margin-top:auto;padding-top:8px;font-size:12.5px;color:var(--sub2)}
+
+/* ---------- cta band ---------- */
+.band{background:var(--ink);color:#fff;border-radius:24px;padding:56px 48px;text-align:center;
+  background-image:radial-gradient(700px 300px at 50% -20%,rgba(124,58,237,.45),transparent 70%)}
+.band h2{font-size:clamp(26px,3.4vw,36px);font-weight:820;margin:0 0 14px}
+.band p{color:#b9c0d4;margin:0 auto 28px;max-width:54ch;font-size:16px}
+.band .btn-primary{background:#fff;color:var(--ink);box-shadow:none}
+.band .btn-primary:hover{background:#eef2ff}
+.band .small{color:#8890a3;font-size:13px;margin-top:18px}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border:1px solid var(--line);border-radius:var(--r);padding:0 20px;
+  background:#fff;margin-bottom:10px}
+.faq details[open]{border-color:var(--line2);box-shadow:var(--sh)}
+.faq summary{cursor:pointer;font-weight:650;font-size:15.5px;padding:17px 0;list-style:none;
+  display:flex;justify-content:space-between;gap:16px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:20px;color:var(--sub2);font-weight:400;line-height:1}
+.faq details[open] summary::after{content:"\2013"}
+.faq p{margin:0 0 18px;color:var(--sub);font-size:14.5px}
+
+/* ---------- footer ---------- */
+footer{background:var(--bg2);border-top:1px solid var(--line);padding:56px 0 34px;margin-top:20px}
+.fgrid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:36px;margin-bottom:38px}
+.fgrid h4{font-size:12.5px;font-weight:750;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--sub2);margin:0 0 14px}
+.fgrid a{display:block;color:var(--sub);font-size:14px;margin-bottom:9px}
+.fgrid a:hover{color:var(--ink)}
+.fabout p{font-size:14px;color:var(--sub);margin:12px 0 0;max-width:34ch}
+.fbot{border-top:1px solid var(--line);padding-top:22px;display:flex;
+  justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--sub2)}
+
+/* ---------- responsive ---------- */
+@media(max-width:960px){
+  .hero .wrap{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero .lead{margin-left:auto;margin-right:auto}
+  .hero-cta,.trust{justify-content:center}
+  .phone{width:230px}
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .feats{grid-template-columns:repeat(2,1fr)}
+  .posts{grid-template-columns:repeat(2,1fr)}
+  .fgrid{grid-template-columns:1fr 1fr}
+  /* keep navigation reachable on a phone: links become a scrollable strip */
+  .nav .wrap{height:auto;flex-wrap:wrap;padding-top:10px;padding-bottom:10px;gap:10px}
+  .nav .links{display:flex;order:3;width:100%;overflow-x:auto;gap:18px;margin-left:0;
+    padding-bottom:2px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .nav .links::-webkit-scrollbar{display:none}
+  .nav .links a{white-space:nowrap;font-size:13.5px}
+}
+@media(max-width:640px){
+  .wrap{padding:0 18px}
+  section{padding:56px 0}
+  .stats .wrap{grid-template-columns:repeat(2,1fr);gap:20px 0;padding:22px 18px}
+  .stat:nth-child(3){border-left:0;padding-left:0}
+  .feats,.posts{grid-template-columns:1fr}
+  .band{padding:40px 24px;border-radius:18px}
+  .fgrid{grid-template-columns:1fr;gap:26px}
+  .nav .wrap{gap:12px}
 }
 </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8218995202136403" crossorigin="anonymous"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-KCCJD6YDZV"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-KCCJD6YDZV");</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"AniPix","operatingSystem":"Android 7.0+","applicationCategory":"PersonalizationApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.7","ratingCount":"120"},"url":"https://anipix.me/","description":"Free Android app with 5,700+ HD anime wallpapers, live wallpapers and typo-tolerant search."}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Is AniPix really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. AniPix is completely free and supported by short ads. There is no subscription, no purchase and no Play Store requirement."}},
-{"@type":"Question","name":"Do I have to sign in?","acceptedAnswer":{"@type":"Answer","text":"No. You can browse and set wallpapers without signing in. Sign in with Google only if you want coins, favourites sync, comments or chat."}},
-{"@type":"Question","name":"Where do the wallpapers come from?","acceptedAnswer":{"@type":"Answer","text":"New wallpapers are added daily from public anime art collections, then cropped and optimised for phones. If you own an image and want it removed, contact us and it will be taken down."}},
-{"@type":"Question","name":"Why isn't AniPix on the Play Store?","acceptedAnswer":{"@type":"Answer","text":"AniPix is an independent, teen-built project, so it ships as a direct APK. That also means updates reach you faster than a store review would allow."}},
-{"@type":"Question","name":"Is it safe to install the APK?","acceptedAnswer":{"@type":"Answer","text":"Yes. The APK is built and signed by the AniPix developer and served from the official GitHub release page. Android will ask you to allow installs from this source, which is normal for any app outside the Play Store."}}
-]}
-</script>
 </head>
 <body>
 
-<nav>
-  <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/icon-app.png" alt="AniPix"> AniPix</a>
-    <button class="nav-burger" id="nb" aria-label="Menu"><span></span><span></span><span></span></button>
-    <div class="links">
-      <a href="/wallpapers.html">Wallpapers</a>
-      <a href="/guides.html">Guides</a>
-      <a href="/how-to-install-anipix.html">Install</a>
-      <a href="/blog/">Blog</a>
-      <a href="/all-posts.html">All posts</a>
-      <a href="/about.html">About</a>
-    </div>
-    <a class="btn primary sm navcta" href="https://anipix.itch.io/anipix">Get the app</a>
+<nav class="nav"><div class="wrap">
+  <a class="brand" href="/"><img src="assets/icon-app.png" alt="AniPix" width="30" height="30"> AniPix</a>
+  <div class="links">
+    <a href="/wallpapers.html">Wallpapers</a>
+    <a href="/guides.html">Guides</a>
+    <a href="/all-posts.html">Articles</a>
+    <a href="/how-to-install-anipix.html">Install</a>
+    <a href="/about.html">About</a>
   </div>
-</nav>
+  <a class="btn btn-primary" href="https://anipix.itch.io/anipix">Download</a>
+</div></nav>
 
-<header class="wrap" id="top">
-  <div class="pill"><span class="dot"></span> Free &middot; Android 7.0+ &middot; No Play Store needed</div>
-  <img class="heroIcon" src="assets/icon-app.png" alt="AniPix app icon">
-  <h1>AniPix</h1>
-  <p class="tag">5,700+ HD anime wallpapers, animated live wallpapers, daily drops and a search that forgives typos. Built by an anime fan, for anime fans.</p>
-
-  <div class="cta">
-    <a class="btn primary" href="https://anipix.itch.io/anipix">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
-      Download APK
-    </a>
-  </div>
-  <p class="meta"><span>~15 MB download</span><span>No sign-in required</span><span>Free forever</span></p>
-  <p style="margin:16px 0 4px;font-size:14.5px;color:#5a6785">
-    Not here to download? <a href="/blog/" style="color:#3b82f6;font-weight:700">Read our anime blog</a>
-    &nbsp;or&nbsp;<a href="https://space.anipix.me" style="color:#7c3aed;font-weight:700">explore India&rsquo;s space missions</a>.
-  </p>
-
-  <div class="stats">
-    <div class="stat"><b>5,700+</b><span>HD wallpapers</span></div>
-    <div class="stat"><b>8</b><span>Categories</span></div>
-    <div class="stat"><b>Daily</b><span>New drops</span></div>
-    <div class="stat"><b>Live</b><span>Video wallpapers</span></div>
-  </div>
-</header>
-
-<section class="wrap" id="walls">
-  <p class="eyebrow">Gallery</p>
-  <h2>Real wallpapers from the app</h2>
-  <p class="lead">Every image below is an actual wallpaper you can find inside AniPix.</p>
-
-  <div class="walls">
-    <div class="wall"><img src="assets/wall1.jpg" alt="Anime wallpaper — Gojo Satoru"><div class="lbl">Anime</div></div>
-    <div class="wall"><img src="assets/wall2.jpg" alt="Anime wallpaper — Sukuna"><div class="lbl">Anime</div></div>
-    <div class="wall"><img src="assets/wall3.jpg" alt="AI art wallpaper — dragon and moon"><div class="lbl">AI Art</div></div>
-    <div class="wall"><img src="assets/wall4.jpg" alt="Divine wallpaper"><div class="lbl">Gods</div></div>
-  </div>
-</section>
-
-<section class="wrap" id="about">
-  <p class="eyebrow">About</p>
-  <h2>What is AniPix?</h2>
-  <div class="prose">
-    <p><strong>AniPix is a free anime wallpaper app for Android</strong>, built by an anime fan who got tired of wallpaper apps that were slow, cluttered with locked content, or wanted a monthly subscription for the good stuff. It started as a small personal project and grew into a library of more than <strong>2,400 hand-picked wallpapers</strong> across eight categories.</p>
-    <p>Every wallpaper in AniPix is cropped to 1080&times;1920 and optimised for phone screens, so nothing looks stretched or blurry once you set it. Alongside static images there are <strong>animated live wallpapers</strong> — real video wallpapers that keep playing behind your apps instead of sitting frozen. New wallpapers are added daily, and a hand-picked &ldquo;Today&rsquo;s pick&rdquo; sits at the top of the app every morning.</p>
-    <p>Search is where AniPix stands out. Instead of forcing you to spell a character&rsquo;s name exactly right, it understands aliases and forgives typos — type <em>jjk</em> and you get Jujutsu Kaisen; type <em>itatchi</em> and Itachi&rsquo;s wallpapers show up anyway. That sounds small until you use an app that does not do it.</p>
-    <p>AniPix is also free in the real sense: <strong>no subscription, no locked premium shelf, no Play Store account required</strong>. It ships as a direct APK, which means updates reach you in minutes rather than after a store review. The app is supported by short ads, and that is the whole business model.</p>
-    <p>There is a community side too. You can sign in with Google to save favourites, leave comments, react to wallpapers and chat with other fans — with usernames, badges, coins and streaks. If you would rather just browse and set wallpapers, you never have to sign in at all.</p>
-    <p>Beyond the app, AniPix publishes free anime writing on the <a href="/blog/" style="color:#3b82f6;font-weight:650">AniPix Blog</a> — episode-by-episode guides, reviews, watch lists and release dates — and runs <a href="https://space.anipix.me" style="color:#7c3aed;font-weight:650">Orbit</a>, a space-science site in English and Hindi covering India&rsquo;s space missions with real ISRO and NASA photography. Both are free and open to everyone.</p>
-  </div>
-</section>
-
-<section class="wrap" id="categories">
-  <p class="eyebrow">Library</p>
-  <h2>Eight categories, one app</h2>
-  <p class="lead">Everything is cropped for phones and updated daily. Here is what you will find inside.</p>
-  <div class="cats-grid">
-    <div class="wcat"><h3>Anime</h3><p>Character art, key visuals and iconic scenes from the shows you actually watch — Naruto, Jujutsu Kaisen, One Piece, Demon Slayer and more. The biggest category in the app.</p></div>
-    <div class="wcat"><h3>Games</h3><p>Key art, character wallpapers and screenshots from popular games, cropped and colour-tuned for phone screens.</p></div>
-    <div class="wcat"><h3>Gods &amp; Mythology</h3><p>Devotional and mythological artwork — deities, temples and traditional imagery rendered in high detail.</p></div>
-    <div class="wcat"><h3>Nature</h3><p>Mountains, forests, oceans and skies for a calmer home screen when you want a break from characters.</p></div>
-    <div class="wcat"><h3>Space</h3><p>Galaxies, nebulae, planets and real astrophotography — including imagery connected to India&rsquo;s space missions.</p></div>
-    <div class="wcat"><h3>AI Art</h3><p>Original AI-generated art: surreal landscapes, dragons and fantasy scenes you will not find in any other app.</p></div>
-  </div>
-</section>
-
-<section class="wrap" id="features">
-  <p class="eyebrow">Features</p>
-  <h2>Everything you need</h2>
-  <p class="lead">Packed with the things you normally pay for — all free.</p>
-
-  <div class="grid">
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.6"/><path d="m21 15-4.5-4.5L7 21"/></svg></div><h3>5,700+ HD wallpapers</h3><p>Anime, games, gods, nature, space and AI art — all cropped to 1080×1920 and phone-ready.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m10 9 5 3-5 3z"/></svg></div><h3>Live wallpapers</h3><p>Real animated video wallpapers that keep playing behind your apps, not just static images.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div><h3>Smart search</h3><p>Aliases plus typo tolerance — &ldquo;jjk&rdquo; finds Jujutsu Kaisen, &ldquo;itatchi&rdquo; finds Itachi.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-8 8H8l-5 3 1.5-5A8 8 0 1 1 21 12Z"/></svg></div><h3>Comments &amp; likes</h3><p>Talk about your favourite wallpapers with the rest of the community.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></div><h3>Instant notifications</h3><p>Get pinged the moment new wallpapers or admin notices drop.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></div><h3>Profiles &amp; badges</h3><p>Coins, streaks and donor badges — tap anyone in chat to see their profile card.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 20.5 4.2 12.9a4.9 4.9 0 0 1 7-6.9l.8.8.8-.8a4.9 4.9 0 0 1 7 6.9Z"/></svg></div><h3>Favourites &amp; Loved</h3><p>Save wallpapers and discover what the community loves most right now.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3"/><path d="M3 9.5h18M8 2.5v4M16 2.5v4"/></svg></div><h3>Today's pick</h3><p>A fresh hand-picked wallpaper every day, right on the Today tab.</p></div>
-    <div class="feat"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="10.5" width="16" height="11" rx="2.6"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg></div><h3>Home &amp; lock screen</h3><p>Set on the home screen, the lock screen, or both in a single tap.</p></div>
-  </div>
-</section>
-
-<section class="wrap" id="latest">
-  <p class="eyebrow">Fresh this week</p>
-  <h2>Latest from AniPix</h2>
-  <p class="lead">The six newest posts from the AniPix Blog, and the six newest from Orbit.</p>
-
-  <div class="grouphead"><span class="gdot blog"></span> From the AniPix Blog</div>
-  <div class="latest">
-    <a class="lcard" href="/blog/articles/overgeared-episode-guide-ratings.html">
-      <div class="th"><span class="src blog">Blog</span><img src="/blog/assets/img/overgeared-kv.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>Overgeared: All Episodes, Titles and Ratings (Fall 2026 Guide)</h3><p>Every Overgeared episode with its title, air date and IMDb rating, plus the studio, cast, where to watch and what the ratings actually say.</p><span class="dt">3 December 2026</span></div>
-    </a>
-    <a class="lcard" href="/blog/articles/blue-box-season-2-complete-episode-guide.html">
-      <div class="th"><span class="src blog">Blog</span><img src="/blog/assets/img/bluebox-s2-banner.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>Blue Box Season 2: Complete Episode Guide (Airing Now, 2026)</h3><p>Everything about Blue Box Season 2 - the new studio, the new characters, the Winter Cup arc and an episode-by-episode guide updated through episode 8.</p><span class="dt">3 December 2026</span></div>
-    </a>
-    <a class="lcard" href="/blog/articles/love-unseen-beneath-the-clear-night-sky-guide.html">
-      <div class="th"><span class="src blog">Blog</span><img src="/blog/assets/img/kakekoi-keyvisual-wide.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>Love Unseen Beneath the Clear Night Sky: Complete Guide to Kakekoi</h3><p>Kakekoi (Love Unseen Beneath the Clear Night Sky) is a a 2026 romance from studio Makaria about a blind girl who wants to see fireworks. Premise, cast, staff, ratings, episode guide and where to watch.</p><span class="dt">28 November 2026</span></div>
-    </a>
-    <a class="lcard" href="/blog/articles/steel-ball-run-fall-2026-week-6-rankings.html">
-      <div class="th"><span class="src blog">Blog</span><img src="/blog/assets/img/sbr-hero.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>Steel Ball Run Is Topping Every Chart: Fall 2026 Week 6 Rankings Explained</h3><p>Steel Ball Run has won two weeks running in the Fall 2026 community rankings. The full Week 6 top 10, the three shows splitting the season, and why the three anime charts disagree.</p><span class="dt">14 November 2026</span></div>
-    </a>
-    <a class="lcard" href="/blog/articles/detective-is-already-dead-season-2-guide.html">
-      <div class="th"><span class="src blog">Blog</span><img src="/blog/assets/img/detective-s2-key.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>The Detective Is Already Dead Season 2: Episode Guide, Schedule and Review (2026)</h3><p>Season 2 is airing now. Full episode list, weekly release schedule, new cast, the official story setup and where to watch The Detective Is Already Dead Season 2.</p><span class="dt">5 November 2026</span></div>
-    </a>
-    <a class="lcard" href="/blog/articles/detective-is-already-dead-season-1-guide.html">
-      <div class="th"><span class="src blog">Blog</span><img src="/blog/assets/img/detective-plane.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>The Detective Is Already Dead Season 1: Complete Guide and Review (All 12 Episodes)</h3><p>Every episode of The Detective Is Already Dead Season 1 explained &amp;mdash; Siesta, Kimihiko, the case that started it all, and why the 2021 anime divided its audience.</p><span class="dt">5 November 2026</span></div>
-    </a>
-  </div>
-
-  <div class="grouphead"><span class="gdot space"></span> From Orbit &mdash; Space</div>
-  <div class="latest">
-    <a class="lcard" href="https://space.anipix.me/articles/betelgeuse-dimming-2026.html">
-      <div class="th"><span class="src space">Orbit</span><img src="https://space.anipix.me/assets/img/betel-2.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>Betelgeuse Is Dimming Again, and Astronomers Are Watching Closely</h3><p>In October 2026 Betelgeuse began fading, with atmospheric signs matching the Great Dimming. What is happening, and when it will really explode.</p><span class="dt">27 November 2026</span></div>
-    </a>
-    <a class="lcard" href="https://space.anipix.me/articles/parker-solar-probe.html">
-      <div class="th"><span class="src space">Orbit</span><img src="https://space.anipix.me/assets/img/parker-0.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>Parker Solar Probe: The Fastest Object Humans Have Ever Built</h3><p>692,000 km/h, 6.1 million km from the Sun, twenty-nine close passes. How it survives, what switchbacks are, and what it saw.</p><span class="dt">27 November 2026</span></div>
-    </a>
-    <a class="lcard" href="https://space.anipix.me/articles/apophis-2029-close-approach.html">
-      <div class="th"><span class="src space">Orbit</span><img src="https://space.anipix.me/assets/img/apophis-1.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>Apophis 2029: The Asteroid That Will Pass Closer Than Our Satellites</h3><p>On 13 April 2029 asteroid Apophis passes 31,600 km above Earth — inside the satellite belt. What you will see, when, and why it is safe.</p><span class="dt">16 November 2026</span></div>
-    </a>
-    <a class="lcard" href="https://space.anipix.me/articles/titan-saturn-moon.html">
-      <div class="th"><span class="src space">Orbit</span><img src="https://space.anipix.me/assets/img/titan-1.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>Titan: Saturn&#x27;s Moon With Rivers, Lakes and Rain</h3><p>Titan is the only moon with a real atmosphere, weather and seas. What Cassini and Huygens found on Saturn&#x27;s largest moon, and what NASA&#x27;s Dragonfly will look for.</p><span class="dt">12 November 2026</span></div>
-    </a>
-    <a class="lcard" href="https://space.anipix.me/articles/voyager-interstellar.html">
-      <div class="th"><span class="src space">Orbit</span><img src="https://space.anipix.me/assets/img/voyager-1.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>Voyager: The Farthest Objects Humans Have Ever Built</h3><p>Two spacecraft launched in 1977 are still flying and still talking. How Voyager 1 and 2 redrew the solar system, crossed into interstellar space, and what they carry.</p><span class="dt">12 November 2026</span></div>
-    </a>
-    <a class="lcard" href="https://space.anipix.me/articles/europa-clipper.html">
-      <div class="th"><span class="src space">Orbit</span><img src="https://space.anipix.me/assets/img/europa-clipper-1.webp" alt="" loading="lazy"></div>
-      <div class="bd"><h3>Europa Clipper: Hunting for Life Under Europa&#x27;s Ice</h3><p>NASA&#x27;s Europa Clipper is on its way to Jupiter&#x27;s icy moon to find out whether its hidden ocean could support life. Here is how the mission works.</p><span class="dt">3 November 2026</span></div>
-    </a>
-  </div>
-
-  <details class="explore">
-    <summary>
-      More to Explore
-      <svg viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
-    </summary>
-    <div class="cats">
-      <a class="cat" href="https://space.anipix.me">
-        <span class="k" style="color:#7c3aed">Orbit</span>
-        <h3>Space</h3>
-        <p>India&rsquo;s space missions and the science of the universe, explained in English and Hindi with real ISRO and NASA photos.</p>
+<header class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Free · Android 7.0+ · No Play Store</span>
+    <h1>Wallpapers that <em>actually</em> fit your phone</h1>
+    <p class="lead">5,700+ HD anime and gaming wallpapers across eight categories, plus
+      animated live wallpapers. Every image is checked for the right resolution before
+      it goes in, so nothing arrives stretched, cropped or blurry.</p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="https://anipix.itch.io/anipix">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download APK
       </a>
-      <a class="cat" href="/blog/">
-        <span class="k" style="color:#3b82f6">AniPix Blog</span>
-        <h3>Blog</h3>
-        <p>Episode-by-episode anime guides, reviews, watch lists and release dates &mdash; updated every week. Free, no login.</p>
-      </a>
+      <a class="btn btn-ghost" href="/wallpapers.html">Browse wallpapers</a>
     </div>
-  </details>
-</section>
-
-<section class="wrap" id="guides">
-  <p class="eyebrow">Guides &amp; tools</p>
-  <h2>Set it up properly</h2>
-  <p class="lead">Practical guides written from using these phones, not from a spec sheet. Nine more on the <a href="guides.html">guides page</a>.</p>
-
-  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:22px">
-    <a href="wallpaper-size-calculator.html" style="display:block;background:#fff;border:1px solid #e4e9f2;border-radius:16px;padding:18px 20px;text-decoration:none;color:inherit">
-      <span style="color:#5a6785;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">Tool</span>
-      <h3 style="margin:8px 0 7px;font-size:17px;line-height:1.35">Wallpaper size calculator</h3>
-      <p style="color:#5a6785;font-size:14px;line-height:1.6;margin:0">Enter your screen resolution and get the exact wallpaper size you need.</p>
-    </a>
-    <a href="set-wallpaper-samsung.html" style="display:block;background:#fff;border:1px solid #e4e9f2;border-radius:16px;padding:18px 20px;text-decoration:none;color:inherit">
-      <span style="color:#5a6785;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">Device guide</span>
-      <h3 style="margin:8px 0 7px;font-size:17px;line-height:1.35">Set a wallpaper on Samsung (One UI)</h3>
-      <p style="color:#5a6785;font-size:14px;line-height:1.6;margin:0">Separate home and lock screens, where the crop happens, colour palettes.</p>
-    </a>
-    <a href="set-wallpaper-xiaomi.html" style="display:block;background:#fff;border:1px solid #e4e9f2;border-radius:16px;padding:18px 20px;text-decoration:none;color:inherit">
-      <span style="color:#5a6785;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">Device guide</span>
-      <h3 style="margin:8px 0 7px;font-size:17px;line-height:1.35">Set a wallpaper on Xiaomi, Redmi, POCO</h3>
-      <p style="color:#5a6785;font-size:14px;line-height:1.6;margin:0">HyperOS steps, the scrolling crop problem, carousel and super wallpapers.</p>
-    </a>
-    <a href="set-wallpaper-realme-oppo.html" style="display:block;background:#fff;border:1px solid #e4e9f2;border-radius:16px;padding:18px 20px;text-decoration:none;color:inherit">
-      <span style="color:#5a6785;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">Device guide</span>
-      <h3 style="margin:8px 0 7px;font-size:17px;line-height:1.35">Set a wallpaper on realme and OPPO</h3>
-      <p style="color:#5a6785;font-size:14px;line-height:1.6;margin:0">ColorOS steps, overlay permission, and why a wallpaper reverts on reboot.</p>
-    </a>
-    <a href="set-wallpaper-iphone.html" style="display:block;background:#fff;border:1px solid #e4e9f2;border-radius:16px;padding:18px 20px;text-decoration:none;color:inherit">
-      <span style="color:#5a6785;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">Device guide</span>
-      <h3 style="margin:8px 0 7px;font-size:17px;line-height:1.35">Set a wallpaper on iPhone</h3>
-      <p style="color:#5a6785;font-size:14px;line-height:1.6;margin:0">The depth effect, photo compression, and cropping for a tall screen.</p>
-    </a>
-    <a href="amoled-dark-wallpapers.html" style="display:block;background:#fff;border:1px solid #e4e9f2;border-radius:16px;padding:18px 20px;text-decoration:none;color:inherit">
-      <span style="color:#5a6785;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">Guide</span>
-      <h3 style="margin:8px 0 7px;font-size:17px;line-height:1.35">Dark wallpapers on OLED</h3>
-      <p style="color:#5a6785;font-size:14px;line-height:1.6;margin:0">How much battery a black wallpaper actually saves, and when it saves nothing.</p>
-    </a>
-    <a href="live-wallpaper-not-working.html" style="display:block;background:#fff;border:1px solid #e4e9f2;border-radius:16px;padding:18px 20px;text-decoration:none;color:inherit">
-      <span style="color:#5a6785;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">Troubleshooting</span>
-      <h3 style="margin:8px 0 7px;font-size:17px;line-height:1.35">Live wallpaper not working?</h3>
-      <p style="color:#5a6785;font-size:14px;line-height:1.6;margin:0">Six causes, in the order worth checking, with the fix for each.</p>
-    </a>
-    <a href="wallpaper-file-formats.html" style="display:block;background:#fff;border:1px solid #e4e9f2;border-radius:16px;padding:18px 20px;text-decoration:none;color:inherit">
-      <span style="color:#5a6785;font-size:11.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase">Guide</span>
-      <h3 style="margin:8px 0 7px;font-size:17px;line-height:1.35">JPEG, PNG, WebP or AVIF</h3>
-      <p style="color:#5a6785;font-size:14px;line-height:1.6;margin:0">Which format to use, and how to spot a file that is not what it claims.</p>
-    </a>
-  </div>
-
-  <p style="margin-top:22px"><a href="guides.html" style="font-weight:600">See all guides, tools and help &rarr;</a></p>
-</section>
-
-<section class="wrap" id="install">
-  <p class="eyebrow">Install</p>
-  <h2>Up and running in 4 steps</h2>
-  <p class="lead">No Play Store account, no waiting — you always get the newest version directly.</p>
-
-  <div class="steps">
-    <div class="step"><div class="n">1</div><h3>Download the APK</h3><p>Tap the download button above. The file is about 15 MB.</p></div>
-    <div class="step"><div class="n">2</div><h3>Allow the install</h3><p>Android will ask permission to install from this source — tap Allow.</p></div>
-    <div class="step"><div class="n">3</div><h3>Open AniPix</h3><p>The app opens straight into the wallpaper gallery. No sign-in needed.</p></div>
-    <div class="step"><div class="n">4</div><h3>Stay updated</h3><p>New wallpapers, notices and fixes arrive automatically.</p></div>
-  </div>
-</section>
-
-<section class="wrap" id="whatsnew">
-  <div style="background:linear-gradient(135deg,#eff4ff,#f6f0ff);border:1px solid #dfe6f5;border-radius:20px;padding:24px 26px">
-    <div style="font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#3b82f6">New in v210</div>
-    <h2 style="font-size:clamp(20px,3.4vw,27px);margin:8px 0 12px;letter-spacing:-.03em">A whole new chat inside AniPix</h2>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;color:#41506b;font-size:14.5px;line-height:1.6">
-      <div>&#64; <b>Usernames</b> — claim your own name, nobody else can take it</div>
-      <div>&#128172; <b>Reply &amp; quote</b> — swipe a message to the right</div>
-      <div>&#128077; <b>Reactions</b> — long-press any message</div>
-      <div>&#127912; <b>New chat background</b> — Telegram-style doodles</div>
-      <div>&#128994; <b>Online &amp; last seen</b> — tap anyone&rsquo;s profile</div>
-      <div>&#128204; <b>Pin, edit, typing</b> — and long messages show in full</div>
-    </div>
-    <div style="margin-top:16px">
-      <a class="btn primary sm" href="https://anipix.itch.io/anipix">Download v210</a>
+    <div class="trust">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> No account needed</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> ~15 MB download</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> Free forever</span>
     </div>
   </div>
-</section>
+  <div class="phone">
+    <div class="glow"></div>
+    <div class="frame"><img src="assets/wall3.jpg" alt="An anime wallpaper from AniPix shown on a phone" width="540" height="960"></div>
+  </div>
+</div></header>
 
-<section class="wrap" id="faq">
-  <p class="eyebrow">FAQ</p>
-  <h2>Questions</h2>
+<div class="stats"><div class="wrap">
+  <div class="stat"><b>5,700+</b><span>HD wallpapers</span></div>
+  <div class="stat"><b>8</b><span>Categories</span></div>
+  <div class="stat"><b>Daily</b><span>New drops</span></div>
+  <div class="stat"><b>Live</b><span>Video wallpapers</span></div>
+</div></div>
+
+<section id="gallery"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Gallery</p>
+    <h2>Real wallpapers, straight from the app</h2>
+    <p>Nothing here is a mock-up. Every image below is one you can set from AniPix today.</p>
+  </div>
+  <div class="gal">
+    <a href="/wallpapers/naruto.html"><img src="assets/wall1.jpg" alt="Anime wallpaper — character portrait" loading="lazy" width="540" height="960"><span class="tag">Anime</span></a>
+    <a href="/wallpapers/jujutsu-kaisen.html"><img src="assets/wall2.jpg" alt="Anime wallpaper — dramatic red and blue scene" loading="lazy" width="540" height="960"><span class="tag">Anime</span></a>
+    <a href="/wallpapers.html"><img src="assets/wall3.jpg" alt="AI art wallpaper — dragon and moon" loading="lazy" width="540" height="960"><span class="tag">AI Art</span></a>
+    <a href="/wallpapers.html"><img src="assets/wall4.jpg" alt="Divine wallpaper — deity artwork" loading="lazy" width="540" height="960"><span class="tag">Gods</span></a>
+  </div>
+</div></section>
+
+<section id="categories" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Categories</p>
+    <h2>Eight collections, sorted properly</h2>
+    <p>Each wallpaper is tagged by series and category, so you find what you came for
+      instead of scrolling through a mixed feed.</p>
+  </div>
+  <div class="cats">
+    <a class="cat" href="/wallpapers/naruto.html"><b>Naruto</b><span>91 wallpapers</span></a>
+    <a class="cat" href="/wallpapers/jujutsu-kaisen.html"><b>Jujutsu Kaisen</b><span>141 wallpapers</span></a>
+    <a class="cat" href="/wallpapers/demon-slayer.html"><b>Demon Slayer</b><span>64 wallpapers</span></a>
+    <a class="cat" href="/wallpapers/chainsaw-man.html"><b>Chainsaw Man</b><span>56 wallpapers</span></a>
+    <a class="cat" href="/wallpapers/genshin-impact.html"><b>Genshin Impact</b><span>80 wallpapers</span></a>
+    <a class="cat" href="/wallpapers/wuthering-waves.html"><b>Wuthering Waves</b><span>173 wallpapers</span></a>
+    <a class="cat" href="/wallpapers/honkai-star-rail.html"><b>Honkai: Star Rail</b><span>28 wallpapers</span></a>
+    <a class="cat" href="/wallpapers/frieren.html"><b>Frieren</b><span>42 wallpapers</span></a>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">What's inside</p>
+    <h2>Built to be quick, not to farm you for taps</h2>
+  </div>
+  <div class="feats">
+    <div class="feat">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg></div>
+      <h3>Resolution-checked</h3>
+      <p>Images are screened before they enter the library. Portrait wallpapers only, so
+        nothing turns into a stretched band on your home screen.</p>
+    </div>
+    <div class="feat">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg></div>
+      <h3>Live wallpapers</h3>
+      <p>Short looping clips that animate behind your icons, with a still preview so you
+        know what you are setting before you commit.</p>
+    </div>
+    <div class="feat">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></div>
+      <h3>Search that forgives typos</h3>
+      <p>Type "gojo", "jjk" or a half-remembered series name and the right results still
+        come up.</p>
+    </div>
+    <div class="feat">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+      <h3>No account to browse</h3>
+      <p>Open it and start scrolling. Signing in is only needed for favourites, chat and
+        the supporter badge.</p>
+    </div>
+    <div class="feat">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.3 7 12 12 20.7 7"/><line x1="12" y1="22" x2="12" y2="12"/></svg></div>
+      <h3>Small download</h3>
+      <p>Around 15 MB. Images stream from a CDN instead of sitting inside the APK, so the
+        app stays light and the library keeps growing.</p>
+    </div>
+    <div class="feat">
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <h3>No ad on every tap</h3>
+      <p>Ads appear between sessions, not on top of the wallpaper you are trying to set.
+        Watch a short one if you want extra coins, or skip it.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="latest" style="background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap">
+  <div class="sec-head">
+    <p class="kicker">Writing</p>
+    <h2>Episode guides, wallpaper advice and space missions</h2>
+    <p>Everything we publish, newest first. Anime and gaming guides sit alongside a
+      separate space site covering Indian and international missions.</p>
+  </div>
+  <div class="posts">
+    <a class="post" href="/blog/articles/blue-box-season-2-complete-episode-guide.html">
+      <div class="thumb"><img src="/blog/assets/img/bluebox-s2-banner.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="src">Anime</span>
+        <h3>Blue Box Season 2: Complete Episode Guide</h3>
+        <p>Episode titles, the new studio, the new characters and where the season is heading.</p>
+        <time>3 December 2026</time></div></a>
+    <a class="post" href="/blog/articles/overgeared-episode-guide-ratings.html">
+      <div class="thumb"><img src="/blog/assets/img/overgeared-kv.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="src">Anime</span>
+        <h3>Overgeared: All Episodes, Titles and Ratings</h3>
+        <p>Every episode with its title, air date and IMDb rating, plus what the numbers
+          actually say about the adaptation.</p>
+        <time>3 December 2026</time></div></a>
+    <a class="post" href="/blog/articles/anime-wallpaper-resolution-guide.html">
+      <div class="thumb"><img src="/blog/assets/img/rzero13-4.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="src">Guide</span>
+        <h3>What resolution should an anime wallpaper be?</h3>
+        <p>Why a 1080×1920 image looks sharp on one phone and soft on another, and the
+          sizes that actually matter.</p>
+        <time>Guide</time></div></a>
+    <a class="post" href="https://space.anipix.me/articles/roman-space-telescope-first-images.html">
+      <div class="thumb"><img src="https://space.anipix.me/assets/img/roman-first-seven.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="src">Space</span>
+        <h3>Roman Space Telescope's First Images</h3>
+        <p>Seven views, a billion-pixel Carina mosaic in nine hours, and a coronagraph
+          test that worked.</p>
+        <time>7 December 2026</time></div></a>
+    <a class="post" href="/blog/articles/attack-on-titan-wallpapers-guide.html">
+      <div class="thumb"><img src="/blog/assets/img/sbr-hero.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="src">Wallpapers</span>
+        <h3>Attack on Titan wallpapers: a picking guide</h3>
+        <p>Which scenes translate into good phone wallpapers, and which ones only work as
+          desktop art.</p>
+        <time>Guide</time></div></a>
+    <a class="post" href="/set-wallpaper-samsung.html">
+      <div class="thumb"><img src="/blog/assets/img/detective-s2-key.webp" alt="" loading="lazy"></div>
+      <div class="body"><span class="src">How-to</span>
+        <h3>Set a wallpaper on a Samsung phone</h3>
+        <p>One UI hides the crop controls in a different place than stock Android. Here is
+          where they are.</p>
+        <time>How-to</time></div></a>
+  </div>
+  <p style="text-align:center;margin:34px 0 0"><a class="btn btn-ghost" href="/all-posts.html">See all articles</a></p>
+</div></section>
+
+<section><div class="wrap">
+  <div class="band">
+    <h2>Take the whole library with you</h2>
+    <p>Free, around 15 MB, no Play Store needed. Sideload the APK and the app updates
+      itself from there.</p>
+    <a class="btn btn-primary" href="https://anipix.itch.io/anipix">Download for Android</a>
+    <p class="small">Android 7.0 and up · Also on anipix.itch.io/anipix</p>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap">
+  <div class="sec-head center">
+    <p class="kicker">Questions</p>
+    <h2>Before you install</h2>
+  </div>
   <div class="faq">
-    <details class="faqi"><summary>Is AniPix really free?</summary><p>Yes. AniPix is completely free and supported by short ads. There is no subscription, no purchase and no Play Store requirement.</p></details>
-    <details class="faqi"><summary>Do I have to sign in?</summary><p>No. You can browse and set wallpapers without signing in. Sign in with Google only if you want coins, favourites sync, comments or chat.</p></details>
-    <details class="faqi"><summary>Where do the wallpapers come from?</summary><p>New wallpapers are added daily from public anime art collections, then cropped and optimised for phones. If you own an image and want it removed, just contact us and it will be taken down.</p></details>
-    <details class="faqi"><summary>Why isn&rsquo;t it on the Play Store?</summary><p>AniPix is an independent, teen-built project, so it ships as a direct APK. That also means updates reach you faster than a store review would allow.</p></details>
-    <details class="faqi"><summary>Is it safe to install the APK?</summary><p>Yes. The APK is built and signed by the AniPix developer and served from the official GitHub release page. Android will ask you to allow installs from this source — that is normal for any app installed outside the Play Store.</p></details>
-    <details class="faqi"><summary>How do I update AniPix?</summary><p>Open the app and you will be told when a new version is out. Download the new APK and install it over the old one — your favourites and settings stay.</p></details>
-    <details class="faqi"><summary>Will it work on my phone?</summary><p>AniPix needs Android 7.0 or newer. Live wallpapers work on most modern devices; everything else runs everywhere.</p></details>
-    <details class="faqi"><summary>Does it use a lot of battery or data?</summary><p>Static wallpapers use essentially nothing. Live wallpapers use more battery, as any animated wallpaper does, so use them if your phone handles it well. Wallpapers are compressed, so browsing uses very little data.</p></details>
-    <details class="faqi"><summary>Can I request a wallpaper?</summary><p>Yes — ask in the in-app chat or message us on Telegram, and we will try to add it. Requests for popular characters usually show up within a few days.</p></details>
-    <details class="faqi"><summary>Do you have an iPhone version?</summary><p>Not yet. AniPix is Android-only for now. The wallpapers themselves are free to browse on this site and on our blog.</p></details>
+    <details><summary>Is AniPix really free?</summary>
+      <p>Yes. The app is free to download and the whole wallpaper library is free to
+        browse and set. Ads appear between sessions, and you can watch a short one for
+        extra coins if you want them. There is no subscription needed to use the app.</p></details>
+    <details><summary>Why is it not on the Play Store?</summary>
+      <p>It is distributed as a direct APK from anipix.me and itch.io. Android will ask you
+        to allow installs from your browser the first time. The install guide walks through
+        it screen by screen.</p></details>
+    <details><summary>Will the wallpapers look right on my phone?</summary>
+      <p>Every wallpaper is portrait and checked for resolution before it is added. The
+        app also shows the image at your screen's shape before you set it, so you can see
+        the crop first.</p></details>
+    <details><summary>Do I need an account?</summary>
+      <p>No. Browsing, searching and setting wallpapers all work without signing in.
+        Signing in with Google adds favourites synced across devices, chat, and the
+        supporter badge.</p></details>
+    <details><summary>Where do the wallpapers come from?</summary>
+      <p>They are collected from public wallpaper repositories and community sources,
+        then screened for resolution, orientation and quality before being added. If you
+        own an image and want it removed, the contact page has the address.</p></details>
   </div>
-</section>
+</div></section>
 
-<footer>
-  <div class="wrap">
-    <div class="flinks">
-      <a href="guides.html">Guides</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="terms.html">Terms</a>
-      <a href="anime-wallpaper-guide.html">Wallpaper guide</a>
-      <a href="how-to-install-anipix.html">Install guide</a>
-      <a href="anipix-live-wallpapers.html">Live wallpapers</a>
-      <a href="https://t.me/Lovelyanime_admin">Telegram</a>
-      <a href="/blog/">Blog</a>
-      <a href="https://space.anipix.me/">Orbit</a>
+<footer><div class="wrap">
+  <div class="fgrid">
+    <div class="fabout">
+      <a class="brand" href="/"><img src="assets/icon-app.png" alt="AniPix" width="30" height="30"> AniPix</a>
+      <p>A free anime and gaming wallpaper app for Android, built and maintained by one
+        person in Delhi.</p>
     </div>
-    <p class="copy">&copy; <span id="y"></span> AniPix &middot; Made by an anime fan, for anime fans.</p>
-    <p class="fine">All artwork belongs to its original creators.</p>
+    <div>
+      <h4>App</h4>
+      <a href="/wallpapers.html">Wallpapers</a>
+      <a href="/how-to-install-anipix.html">How to install</a>
+      <a href="/anipix-faq.html">FAQ</a>
+      <a href="/anipix-changelog.html">Changelog</a>
+    </div>
+    <div>
+      <h4>Read</h4>
+      <a href="/all-posts.html">All articles</a>
+      <a href="/guides.html">Guides</a>
+      <a href="/blog/">Anime blog</a>
+      <a href="https://space.anipix.me">Space site</a>
+    </div>
+    <div>
+      <h4>Site</h4>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
   </div>
-</footer>
+  <div class="fbot">
+    <span>&copy; 2026 AniPix. Wallpapers belong to their respective creators.</span>
+    <span>Made in Delhi, India</span>
+  </div>
+</div></footer>
 
-<script>document.getElementById('y').textContent=new Date().getFullYear();</script>
-
-<script>
-(function(){
-  function esc(s){return String(s).replace(/[&<>"']/g,function(m){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[m];});}
-  fetch('latest.json',{cache:'no-store'}).then(function(r){return r.json();}).then(function(d){
-    function card(c){
-      var label = c.src==='blog'?'Blog':'Orbit';
-      var date = c.date ? '<span class="dt">'+esc(c.date)+'</span>' : '<span class="dt">&nbsp;</span>';
-      return '<a class="lcard" href="'+esc(c.url)+'">'
-        + '<div class="th"><span class="src '+c.src+'">'+label+'</span>'
-        + '<img src="'+esc(c.img)+'" alt="" loading="lazy"></div>'
-        + '<div class="bd"><h3>'+esc(c.title)+'</h3><p>'+esc(c.excerpt)+'</p>'+date+'</div></a>';
-    }
-    var g = document.querySelectorAll('#latest .latest');
-    if (g.length === 2 && d && d.blog && d.blog.length && d.space && d.space.length) {
-      g[0].innerHTML = d.blog.map(card).join('');
-      g[1].innerHTML = d.space.map(card).join('');
-    }
-  }).catch(function(){});
-})();
-</script>
-<script>(function(){var b=document.getElementById("nb"),n=document.querySelector("nav");if(b&&n)b.addEventListener("click",function(){n.classList.toggle("open")});})();</script>
 </body>
 </html>
