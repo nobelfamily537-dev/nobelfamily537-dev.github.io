@@ -110,7 +110,14 @@ main.wrap{padding:38px 20px 72px}
 /* TOC */
 .toc{background:var(--card);border:1px solid var(--stroke);border-radius:var(--r);
   padding:16px 20px;margin:0 0 30px}
-.toc h2{margin:0 0 10px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sub);font-weight:700}
+.toc summary{margin:0;cursor:pointer;list-style:none;font-size:12.5px;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--sub);font-weight:700;display:flex;align-items:center;
+  justify-content:space-between;gap:12px}
+.toc summary::-webkit-details-marker{display:none}
+.toc summary::after{content:"+";font-size:16px;color:var(--sub2);font-weight:400}
+.toc[open] summary::after{content:"\2013"}
+.toc[open] summary{margin-bottom:10px}
+.toc-more{margin:8px 0 0;font-size:13px;color:var(--sub2)}
 .toc ol{margin:0;padding-left:1.2em}
 .toc li{margin:0 0 .35em;font-size:14.5px;line-height:1.5}
 .toc a{color:var(--sub)}

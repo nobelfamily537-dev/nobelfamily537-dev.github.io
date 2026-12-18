@@ -22,7 +22,7 @@
 
 
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8218995202136403" crossorigin="anonymous"></script>
-<link rel="stylesheet" href="../assets/blog.css?v=20261210d">
+<link rel="stylesheet" href="../assets/blog.css?v=20261219a">
 </head>
 <body>
 <nav class="main" id="nav">
@@ -190,24 +190,36 @@ function copyLink(u){u=u||location.href;
     rp.style.width=(max>0?(sc/max*100):0)+'%';
   },{passive:true});
 
-  // build a table of contents from the article's h2s
+  // table of contents, built from the article's own h2s
   var post=document.querySelector('.post');
   if(post){
     var hs=[].slice.call(post.querySelectorAll('h2')).filter(function(h){return h.textContent.trim();});
     if(hs.length>=4){
-      var box=document.createElement('div'); box.className='toc';
-      var t=document.createElement('h2'); t.textContent='On this page'; box.appendChild(t);
+      // A 30-item list is a wall of links, so show the first 14 and let the
+      // reader open the rest if they want it.
+      var LIMIT=14;
+      var box=document.createElement('details'); box.className='toc';
+      var t=document.createElement('summary'); t.textContent='On this page ('+hs.length+')';
+      box.appendChild(t);
       var ol=document.createElement('ol');
-      hs.forEach(function(h,i){
+      hs.slice(0,LIMIT).forEach(function(h,i){
         if(!h.id) h.id='s'+(i+1);
         var li=document.createElement('li');
         var a=document.createElement('a'); a.href='#'+h.id; a.textContent=h.textContent.trim();
         li.appendChild(a); ol.appendChild(li);
       });
       box.appendChild(ol);
-      var anchor=post.querySelector('.sharebar');
-      if(anchor&&anchor.nextSibling) post.insertBefore(box, anchor.nextSibling);
-      else post.insertBefore(box, post.firstChild);
+      if(hs.length>LIMIT){
+        var more=document.createElement('p'); more.className='toc-more';
+        more.textContent='Plus '+(hs.length-LIMIT)+' more sections below.';
+        box.appendChild(more);
+      }
+
+      // Place it AFTER the title and hero, never above them. If none of the
+      // known anchors exist, fall back to the first paragraph.
+      var anchor = post.querySelector('.sharebar') || post.querySelector('.posthero')
+                || post.querySelector('.post-meta') || post.querySelector('h1');
+      if(anchor && anchor.parentNode) anchor.parentNode.insertBefore(box, anchor.nextSibling);
     }
   }
 })();
